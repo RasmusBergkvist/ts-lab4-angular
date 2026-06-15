@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { Course } from './pages/course/course';
+import { CourseComponent } from './pages/course/course';
 
 export const routes: Routes = [
-    {path: "", component: Course},
+    {path: "", component: CourseComponent},
     {path: "**", redirectTo: "/", pathMatch: "full" }
 ];
