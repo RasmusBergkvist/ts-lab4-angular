@@ -11,21 +11,21 @@
 <table course-container>
     <thead>
         <tr>
-            <th class="course-heading">Kurskod</th>
-            <th class="course-heading">Kursnamn</th>
-            <th class="course-heading">Progression</th>
+            <th class="course-heading" (click)="sortBy.set('code')">Kurskod</th>
+            <th class="course-heading" (click)="sortBy.set('coursename')">Kursnamn</th>
+            <th class="course-heading" (click)="sortBy.set('progression')">Progression</th>
             <th class="course-heading">Kursplan</th>
         </tr>
     </thead>
 
     <tbody>
 
-        @for(course of filteredCourses(); track course.code) {
+        @for(course of filteredAndSortedCourses(); track course.code) {
         <tr>
             <td>{{course.code}} </td>
             <td>{{course.coursename}}</td>
             <td>{{course.progression}}</td>
-            <td><a href="{{course.syllabus}}" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
+            <td><a [href]="course.syllabus" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
         </tr>
         }
 
