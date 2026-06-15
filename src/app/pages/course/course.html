@@ -1,15 +1,33 @@
-<section>
-    <h2>Kurser</h2>
-    @if(error()) {
-    <span class="error">{{error()}}</span>
-    }
+<h2>Kurser</h2>
+@if(error()) {
+<span class="error">{{error()}}</span>
+}
 
-    @for(course of courses(); track course.code) {
-    <article>
-        <h3>{{course.code}} {{course.coursename}}</h3>
-        <p>Progression: {{course.progression}}</p>
-        <a href="{{course.syllabus}}" target="_blank" rel="noopener noreferrer">Visa kursplan</a>
-    </article>
-    }
-
+<section class="filter">
+    <label for="filter">Sök kurs</label>
+    <input type="text" id="filter" [value]="filterText()" (input)="filterText.set($any($event.target).value)">
 </section>
+
+<table course-container>
+    <thead>
+        <tr>
+            <th class="course-heading">Kurskod</th>
+            <th class="course-heading">Kursnamn</th>
+            <th class="course-heading">Progression</th>
+            <th class="course-heading">Kursplan</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @for(course of filteredCourses(); track course.code) {
+        <tr>
+            <td>{{course.code}} </td>
+            <td>{{course.coursename}}</td>
+            <td>{{course.progression}}</td>
+            <td><a href="{{course.syllabus}}" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
+        </tr>
+        }
+
+    </tbody>
+</table>
