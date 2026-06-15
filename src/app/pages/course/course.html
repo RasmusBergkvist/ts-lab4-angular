@@ -1,1 +1,15 @@
-<p>course works!</p>
+<section>
+    <h2>Kurser</h2>
+    @if(error()) {
+    <span class="error">{{error()}}</span>
+    }
+
+    @for(course of courses(); track course.code) {
+    <article>
+        <h3>{{course.code}} {{course.coursename}}</h3>
+        <p>Progression: {{course.progression}}</p>
+        <a href="{{course.syllabus}}" target="_blank" rel="noopener noreferrer">Visa kursplan</a>
+    </article>
+    }
+
+</section>

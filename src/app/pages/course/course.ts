@@ -29,7 +29,7 @@ export class CourseComponent {
       console.table(this.courses());
     } catch(error) {
       console.error(error)
-      this.error.set("Kunde inte läsa in kurser - Försök igen senare")
+      this.error.set("Kunde inte läsa in kurser - Försök igen senare.")
     }
   }
 }
