@@ -8,55 +8,58 @@
     <input type="text" id="filter" [value]="filterText()" (input)="filterText.set($any($event.target).value)">
 </section>
 
-<table course-container>
-    <thead>
-        <tr>
-            <!-- Sortering med ikoner-->
-            <th class="course-heading sort" (click)="changeSort('code')">Kurskod
-                @if (sortBy() === "code"){
-                <span class="material-symbols-outlined">
-                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
-                </span>
-                }@else {
-                <span class="material-symbols-outlined inactive">swap_vert</span>
-                }
 
-            </th>
+<div class="course-container">
+    <table>
+        <thead>
+            <tr>
+                <!-- Sortering med ikoner-->
+                <th class="sort" (click)="changeSort('code')">Kurskod
+                    @if (sortBy() === "code"){
+                    <span class="material-symbols-outlined">
+                        {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                    </span>
+                    }@else {
+                    <span class="material-symbols-outlined inactive">swap_vert</span>
+                    }
 
-            <th class="course-heading sort" (click)="changeSort('coursename')">Kursnamn
-                @if (sortBy() === "coursename"){
-                <span class="material-symbols-outlined">
-                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
-                </span>
-                }@else {
-                <span class="material-symbols-outlined inactive">swap_vert</span>
-                }
-            </th>
+                </th>
 
-            <th class="course-heading sort" (click)="changeSort('progression')">Progression
-                @if (sortBy() === "progression"){
-                <span class="material-symbols-outlined">
-                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
-                </span>
-                }@else {
-                <span class="material-symbols-outlined inactive">swap_vert</span>
-                }
-            </th>
+                <th class="sort" (click)="changeSort('coursename')">Kursnamn
+                    @if (sortBy() === "coursename"){
+                    <span class="material-symbols-outlined">
+                        {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                    </span>
+                    }@else {
+                    <span class="material-symbols-outlined inactive">swap_vert</span>
+                    }
+                </th>
 
-            <th class="course-heading">Kursplan</th>
-        </tr>
-    </thead>
+                <th class="sort" (click)="changeSort('progression')">Progression
+                    @if (sortBy() === "progression"){
+                    <span class="material-symbols-outlined">
+                        {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                    </span>
+                    }@else {
+                    <span class="material-symbols-outlined inactive">swap_vert</span>
+                    }
+                </th>
 
-    <tbody>
+                <th class="course-heading">Kursplan</th>
+            </tr>
+        </thead>
 
-        @for(course of filteredAndSortedCourses(); track course.code) {
-        <tr>
-            <td>{{course.code}} </td>
-            <td>{{course.coursename}}</td>
-            <td>{{course.progression}}</td>
-            <td><a [href]="course.syllabus" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
-        </tr>
-        }
+        <tbody>
 
-    </tbody>
-</table>
+            @for(course of filteredAndSortedCourses(); track course.code) {
+            <tr>
+                <td class="code">{{course.code}} </td>
+                <td>{{course.coursename}}</td>
+                <td>{{course.progression}}</td>
+                <td><a [href]="course.syllabus" target="_blank" rel="noopener noreferrer">Visa kursplan</a></td>
+            </tr>
+            }
+
+        </tbody>
+    </table>
+</div>
