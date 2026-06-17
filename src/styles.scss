@@ -18,15 +18,27 @@ body {
     align-items: center;
     margin: 0 auto;
     max-width: 960px;
+    min-width: 600px;
+    padding-inline: 1rem;
     width: 100%;
     min-height: 100vh;
 }
 
 header {
     width: 100%;
+    min-width: 600px;
+    height: auto;
     text-align: center;
     padding: 2rem;
     background-color: #060648;
     color: white;
     margin-bottom: 1rem;
+}
+
+footer {
+    width: 100%;
+    min-width: 600px;
+    height: auto;
+    text-align: center;
+    margin-top: 1rem;
 }

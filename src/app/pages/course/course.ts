@@ -70,7 +70,6 @@ export class CourseComponent {
     try {
       const response = await this.courseService.getCourses();
       this.courses.set(response);
-      console.table(this.courses());
     } catch (error) {
       console.error(error)
       this.error.set("Kunde inte läsa in kurser - Försök igen senare.")

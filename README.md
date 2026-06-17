@@ -1,59 +1,28 @@
-# TsLab4Angular
+# Laboration 4 – Ramschema
+Angular-applikationen visar ett ramschema över kurserna på Webbutvecklingsprogrammet. Applikationen hämtar data via HTTP-anrop med hjälp av en service och HttpClient. Det går att filtrera på kurskod och kursnamn, som uppdateras direkt vid sökning. Det går även att sortera i fallande och stigande ordning på kurskod, kursnamn och progression. Databinding används för att uppdatera innehållet på sidan automatiskt utan att den behöver laddas om. Applikationen är en laborationen till kursen DT208G Programmering i TypeScript.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+## Url till webbplatsen
 
-## Development server
 
-To start a local development server, run:
+## Applikationens konstruktion
 
-```bash
-ng serve
+### Interface
+Applikationen använder ett interface med där datans värde defineras:
+```
+export interface Course {
+    code: string;
+    coursename: string;
+    progression: string;
+    syllabus: string;
+}
+
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Service
+CourseService ansvarar för att hämta kursdata från ett externt API. HttpClient används för att göra HTTP-anropet och metoden getCourses hämtar datan samt returnerar en array med kurser som ett promise enligt interfacets struktur.
 
-## Code scaffolding
+### Komponent
+CourseComponent ansvarar för att hämta och visa kursdata från CourseService. Komponenten använder Signals (courses, error, sortBy,  sortDirection och filterText) för att hantera applikationens tillstånd och uppdatera gränssnittet. Kurser kan filtreras (kurskod och kursnamn) och sorteras (kurskod, kursnamn eller progression) i stigande eller fallande ordning. Detta sker via computed-signalen filteredAndSortedCourses. Det finns även en metod som heter changeSort för att ändra sorteringsordningen i rätt kolumn, där signalen sortDirection uppdateras. Komponenten hanterar även fel vid hämtning av data och visar ett felmeddelande om den skulle misslyckas.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Template
+I applikationens template visas datan i tabellformat. Sökfältet använder databinding för att uppdatera inmatningen direkt via signalen filterText. Tabellrubrikerna kurskod, kursnamn och progression är kopplade till metoden changeSort. För att visa rätt sorteringsikoner används @if- och @else-satser. Kurslistan renderas ut i tabellen med en @for-loop med computed-signalen filteredAndSortedCourses. Här används även track på kurskoden för att hålla ordning på varje kurs som loopas ut.

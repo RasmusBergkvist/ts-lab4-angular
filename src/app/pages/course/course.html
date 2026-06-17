@@ -1,6 +1,11 @@
-<h2>Kurser</h2>
+<h2>Ramschema</h2>
 @if(error()) {
-<span class="error">{{error()}}</span>
+<div class="error">
+    <span class="material-symbols-outlined">
+        error
+    </span>
+    <span class="errorText">{{error()}}</span>
+</div>
 }
 
 <section class="filter">
