@@ -2,7 +2,7 @@
 Angular-applikationen visar ett ramschema över kurserna på Webbutvecklingsprogrammet. Applikationen hämtar data via HTTP-anrop med hjälp av en service och HttpClient. Det går att filtrera på kurskod och kursnamn, som uppdateras direkt vid sökning. Det går även att sortera i fallande och stigande ordning på kurskod, kursnamn och progression. Databinding används för att uppdatera innehållet på sidan automatiskt utan att den behöver laddas om. Applikationen är en laborationen till kursen DT208G Programmering i TypeScript.
 
 ## Url till webbplatsen
-
+https://ts-lab4-angular.netlify.app
 
 ## Applikationens konstruktion
 
