@@ -12,8 +12,13 @@ export class CourseComponent {
   courses = signal<Course[]>([]);
   error = signal<string | null>(null);
 
-  //Sortering eger kollumn
+  //Sortering efter kollumn
   sortBy = signal<"code" | "coursename" | "progression">("code");
+
+  //Sortering efter stigande eller fallande ordning
+  sortDirection = signal<"asc" | "desc">("asc");
+
+
 
 
   //Filtrera och sortera kurser
@@ -29,21 +34,22 @@ export class CourseComponent {
         c.coursename.toLocaleLowerCase().includes(filter)
       );
     }
-    
+
     const sortBy = this.sortBy();
+    const sortDirection = this.sortDirection()
 
     //Skapar kopia av kurserna till sorteringen
     const sortedCourses = [...courses];
 
-    //Sorterar efter kolumn
+    //Sorterar efter kolumn och ordning
     sortedCourses.sort((a, b) => {
-    if(sortBy === "code") {
-      return a.code.localeCompare(b.code);
-    } else if(sortBy ==="coursename") {
-      return a.coursename.localeCompare(b.coursename);
-    } else {
-      return a.progression.localeCompare(b.progression);
-    }
+      //Hämtar värdet från kolumnen
+    const sortA = a[sortBy];
+    const sortB = b[sortBy];
+    
+    //Jämför kurserna ochsorterar i fallande eller stigande ordning.
+    return sortDirection === "asc" 
+    ? sortA.localeCompare(sortB) : sortB.localeCompare(sortA);
     });
 
     return sortedCourses;
@@ -70,4 +76,19 @@ export class CourseComponent {
       this.error.set("Kunde inte läsa in kurser - Försök igen senare.")
     }
   }
+
+  //Metod för att ändra sorteringsordningen
+  changeSort(sortColumn: "code" | "coursename" | "progression") {
+    if (this.sortBy() === sortColumn) {
+      //Uppdaterar sorteringen och växlar mellan fallande och stigande ordning
+      this.sortDirection.update(currentSort => currentSort === "asc" ? "desc" : "asc");
+    } else {
+      //Kolumnen som ska sorteras
+      this.sortBy.set(sortColumn);
+      //Återställer till ordningen till stigande
+      this.sortDirection.set("asc");
+    }
+  }
 }
+
+
