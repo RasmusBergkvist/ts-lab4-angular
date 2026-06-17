@@ -11,9 +11,38 @@
 <table course-container>
     <thead>
         <tr>
-            <th class="course-heading" (click)="changeSort('code')">Kurskod</th>
-            <th class="course-heading" (click)="changeSort('coursename')">Kursnamn</th>
-            <th class="course-heading" (click)="changeSort('progression')">Progression</th>
+            <!-- Sortering med ikoner-->
+            <th class="course-heading sort" (click)="changeSort('code')">Kurskod
+                @if (sortBy() === "code"){
+                <span class="material-symbols-outlined">
+                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                </span>
+                }@else {
+                <span class="material-symbols-outlined inactive">swap_vert</span>
+                }
+
+            </th>
+
+            <th class="course-heading sort" (click)="changeSort('coursename')">Kursnamn
+                @if (sortBy() === "coursename"){
+                <span class="material-symbols-outlined">
+                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                </span>
+                }@else {
+                <span class="material-symbols-outlined inactive">swap_vert</span>
+                }
+            </th>
+
+            <th class="course-heading sort" (click)="changeSort('progression')">Progression
+                @if (sortBy() === "progression"){
+                <span class="material-symbols-outlined">
+                    {{sortDirection() === "asc" ? "arrow_upward" : "arrow_downward"}}
+                </span>
+                }@else {
+                <span class="material-symbols-outlined inactive">swap_vert</span>
+                }
+            </th>
+
             <th class="course-heading">Kursplan</th>
         </tr>
     </thead>
